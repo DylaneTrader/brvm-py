@@ -139,6 +139,8 @@ def generer(sortie: str | Path, donnees: Optional[str] = None) -> list[Path]:
 
 
 def _page(points: dict, tickers: list, codes_indices: list, derniere_seance: str) -> str:
+    from ._charte import CSS, EMBLEME, EMBLEME_CLAIR
+
     lignes = "\n".join(f"<tr><td>{nom}</td><td><code>{chemin}</code></td></tr>" for nom, chemin in points.items())
     return f"""<!doctype html>
 <html lang="fr">
@@ -146,31 +148,43 @@ def _page(points: dict, tickers: list, codes_indices: list, derniere_seance: str
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API BRVM</title>
-<style>
-body {{ font-family: "Times New Roman", Times, serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }}
-table {{ border-collapse: collapse; width: 100%; }}
-td {{ border-bottom: 1px solid #ccc; padding: .3rem .5rem; }}
-pre {{ background: #f4f4f4; padding: .75rem; overflow-x: auto; }}
-</style>
+<link rel="icon" type="image/png" href="{EMBLEME}">
+<style>{CSS}</style>
 </head>
 <body>
+<header class="barre-haut"><div class="conteneur">
+  <a class="marque" href="#"><img class="logo" alt="" width="34" height="34" src="{EMBLEME_CLAIR}"><span>API <b>BRVM</b></span></a>
+  <nav><a href="https://github.com/DylaneTrader/brvm-py">GitHub</a></nav>
+</div></header>
+<section class="hero"><div class="conteneur">
+<p class="surtitre">API statique · BRVM · UEMOA</p>
 <h1>API BRVM</h1>
-<p>Données de la Bourse Régionale des Valeurs Mobilières (UEMOA) en JSON, mises à jour chaque jour de
+<p class="chapo">Données de la Bourse Régionale des Valeurs Mobilières (UEMOA) en JSON, mises à jour chaque jour de
 séance après la clôture. Dernière séance : <strong>{derniere_seance}</strong>.
 Accès libre, sans clé, requêtes GET uniquement.</p>
+</div></section>
+<main><div class="conteneur">
 <h2>Points d'accès</h2>
-<table>
+<div class="carte defile"><table>
+<thead><tr><th>Donnée</th><th>Chemin</th></tr></thead>
+<tbody>
 {lignes}
-</table>
-<p>Codes des actions : {", ".join(tickers)}.<br>Indices : {", ".join(codes_indices)}.</p>
+</tbody>
+</table></div>
+<div class="carte"><p class="codes">Codes des actions : {", ".join(tickers)}.<br>Indices : {", ".join(codes_indices)}.</p></div>
 <h2>Exemple</h2>
+<div class="carte">
 <pre>fetch("{VERSION_API}/cours/SNTS.sn.json")
   .then(r =&gt; r.json())
   .then(t =&gt; console.log(t.colonnes, t.lignes.at(-1)));</pre>
 <p>Chaque table a la forme <code>{{"colonnes": [...], "lignes": [[...]]}}</code>, avec des dates ISO et
 <code>null</code> pour les valeurs manquantes. Le code et la documentation complète sont sur
-<a href="https://github.com/DylaneTrader/brvm-py">GitHub</a>. Données fournies sans garantie, ne constituant
-pas un conseil en investissement.</p>
+<a href="https://github.com/DylaneTrader/brvm-py">GitHub</a>.</p>
+</div>
+</div></main>
+<footer class="pied"><div class="conteneur">
+<p>Données fournies sans garantie, ne constituant pas un conseil en investissement.</p>
+</div></footer>
 </body>
 </html>
 """
