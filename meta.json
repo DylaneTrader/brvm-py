@@ -1,9 +1,9 @@
 {
   "version_format": 1,
-  "exporte_le": "2026-12-15T13:35:19Z",
-  "releve_cours": "2026-12-15T13:13:36Z",
+  "exporte_le": "2026-12-16T08:16:10Z",
+  "releve_cours": "2026-12-16T07:55:09Z",
   "derniere_seance": "2026-12-15",
-  "derniere_seance_close": false,
+  "derniere_seance_close": true,
   "taux_irvm_pct": {
     "particulier": 12.0,
     "institutionnel": 10.0
@@ -324,19 +324,19 @@
       "nom": "Capitalisation BRVM",
       "isin": "",
       "premiere_seance": "2020-01-02",
-      "derniere_seance": "2026-12-14"
+      "derniere_seance": "2026-12-15"
     },
     "SIKAIDX": {
       "nom": "INDICE SIKAFINANCE",
       "isin": "",
       "premiere_seance": "2017-01-02",
-      "derniere_seance": "2026-12-14"
+      "derniere_seance": "2026-12-15"
     },
     "SIKATR": {
       "nom": "SIKA TOTAL RETURN",
       "isin": "",
       "premiere_seance": "2019-03-31",
-      "derniere_seance": "2026-12-14"
+      "derniere_seance": "2026-12-15"
     }
   },
   "dividendes": {
@@ -357,7 +357,7 @@
     },
     "controle": {
       "depuis": "2024-01-01",
-      "ecart_capibrvm_median_pct": 0.145,
+      "ecart_capibrvm_median_pct": 0.144,
       "indices": {
         "BRVMC": {
           "titres": 48,
@@ -375,7 +375,7 @@
           "titres": 7,
           "seances": 504,
           "ecart_median_pb": 0.17,
-          "correlation": 0.9971
+          "correlation": 0.9955
         },
         "BRVM_EN": {
           "titres": 4,
@@ -386,8 +386,8 @@
         "BRVM_IN": {
           "titres": 6,
           "seances": 504,
-          "ecart_median_pb": 0.33,
-          "correlation": 0.9847
+          "ecart_median_pb": 0.34,
+          "correlation": 0.9819
         },
         "BRVM_SF": {
           "titres": 17,
@@ -398,8 +398,8 @@
         "BRVM_TEL": {
           "titres": 3,
           "seances": 504,
-          "ecart_median_pb": 0.27,
-          "correlation": 0.9902
+          "ecart_median_pb": 0.28,
+          "correlation": 0.9888
         }
       }
     }
