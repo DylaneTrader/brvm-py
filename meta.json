@@ -1,7 +1,7 @@
 {
   "version_format": 1,
-  "exporte_le": "2026-12-31T21:55:27Z",
-  "releve_cours": "2026-12-31T21:33:44Z",
+  "exporte_le": "2027-01-01T22:12:58Z",
+  "releve_cours": "2027-01-01T21:51:48Z",
   "derniere_seance": "2026-12-31",
   "derniere_seance_close": true,
   "taux_irvm_pct": {
@@ -353,7 +353,7 @@
     }
   },
   "dividendes": {
-    "lignes": 333,
+    "lignes": 334,
     "retenus": 323
   },
   "composition": {
