@@ -1,39 +1,59 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "brvm-py"
-version = "0.1.0"
+# Nom sur PyPI : « brvm », comme le module importé (import brvm). « brvm-py » est refusé par PyPI,
+# jugé trop proche du projet existant « brvmpy ». Le dépôt GitHub garde le nom brvm-py.
+name = "brvm"
+dynamic = ["version"]
 description = "Données de marché de la BRVM (UEMOA) : cours, indices, dividendes et sociétés, traités et mis à jour chaque jour de séance."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "NDOUDY-BAMOUENIZO Dylane Emmanuel Reyane" }]
+maintainers = [{ name = "NDOUDY-BAMOUENIZO Dylane Emmanuel Reyane" }]
 requires-python = ">=3.9"
 dependencies = ["pandas>=1.5"]
-keywords = ["brvm", "bourse", "uemoa", "afrique", "finance", "données de marché", "dividendes"]
+keywords = ["brvm", "bourse", "uemoa", "afrique", "finance", "données de marché", "dividendes", "fcfa"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
     "Intended Audience :: Financial and Insurance Industry",
     "Intended Audience :: Science/Research",
     "Natural Language :: French",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
 ]
 
 [project.urls]
 Homepage = "https://github.com/DylaneTrader/brvm-py"
+Documentation = "https://github.com/DylaneTrader/brvm-py#readme"
+Source = "https://github.com/DylaneTrader/brvm-py"
 Issues = "https://github.com/DylaneTrader/brvm-py/issues"
+Changelog = "https://github.com/DylaneTrader/brvm-py/blob/main/CHANGELOG.md"
+"API JSON" = "https://dylanetrader.github.io/brvm-py/"
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
+
+[tool.hatch.version]
+path = "src/brvm/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/brvm"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/brvm", "tests", "README.md", "LICENSE"]
+include = ["src/brvm", "tests", "exemples", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

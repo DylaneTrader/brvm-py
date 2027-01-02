@@ -1,5 +1,10 @@
 # brvm-py
 
+[![Tests](https://github.com/DylaneTrader/brvm-py/actions/workflows/tests.yml/badge.svg)](https://github.com/DylaneTrader/brvm-py/actions/workflows/tests.yml)
+[![API statique](https://github.com/DylaneTrader/brvm-py/actions/workflows/api.yml/badge.svg)](https://dylanetrader.github.io/brvm-py/)
+![Python 3.9 et plus](https://img.shields.io/badge/python-3.9%2B-blue)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-green)](https://github.com/DylaneTrader/brvm-py/blob/main/LICENSE)
+
 Données de marché de la **Bourse Régionale des Valeurs Mobilières** (BRVM, UEMOA) en Python : cours
 des actions, indices, dividendes, fiches des sociétés, fondamentaux, rapports publiés par les sociétés
 et chiffres lus dans ces rapports. Les données sont **traitées**
@@ -7,10 +12,12 @@ et chiffres lus dans ces rapports. Les données sont **traitées**
 jour chaque jour de séance après la clôture.
 
 ```bash
-pip install brvm-py
+pip install brvm
 ```
 
-Version en développement : `pip install git+https://github.com/DylaneTrader/brvm-py`.
+Le paquet s'appelle `brvm` sur PyPI, comme le module importé (`import brvm`). Version en
+développement : `pip install git+https://github.com/DylaneTrader/brvm-py`. Python 3.9 ou plus, seule
+dépendance : pandas.
 
 ```python
 import brvm
@@ -172,6 +179,43 @@ sans le paquet :
 import pandas as pd
 pd.read_csv("https://raw.githubusercontent.com/DylaneTrader/brvm-py/donnees/actions/SNTS.sn.csv")
 ```
+
+## Exemples
+
+Le dossier [`exemples/`](https://github.com/DylaneTrader/brvm-py/tree/main/exemples) contient des
+scripts courts et autonomes : premiers pas, rendement total avec les dividendes retenus, corrélations
+et volatilités hebdomadaires, composition du BRVM Composite, PER recalculé à une date. Les tests les
+lancent tous, ils restent donc à jour avec le paquet.
+
+Rendement total d'Orange CI depuis 2024, dividendes nets d'IRVM réinvestis :
+
+```python
+import pandas as pd
+import brvm
+
+cours = brvm.cours("ORAC", debut="2024-01-01")["cloture"]
+div = brvm.dividendes("ORAC", retenus=True)
+div = div[(div["date_detachement"] > cours.index[0]) & (div["date_detachement"] <= cours.index[-1])]
+
+verse = pd.Series(0.0, index=cours.index)
+for _, d in div.iterrows():
+    verse[cours.index[cours.index >= d["date_detachement"]][0]] += d["montant_net_fcfa"]
+
+rendement_total = ((cours + verse) / cours.shift(1)).fillna(1).prod() - 1
+```
+
+## Développement et versions
+
+```bash
+git clone https://github.com/DylaneTrader/brvm-py && cd brvm-py
+pip install -e ".[test]"
+pytest -q
+```
+
+Les changements de chaque version sont dans
+[`CHANGELOG.md`](https://github.com/DylaneTrader/brvm-py/blob/main/CHANGELOG.md) ; la marche à suivre
+pour contribuer et publier une version est dans
+[`CONTRIBUER.md`](https://github.com/DylaneTrader/brvm-py/blob/main/CONTRIBUER.md).
 
 ## Sources et avertissement
 
