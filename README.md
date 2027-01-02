@@ -1,4 +1,8 @@
+<p><img src="docs/monogramme.svg" alt="" height="48"></p>
+
 # brvm-py
+
+<sub>par Dylane Ndoudy</sub>
 
 [![Tests](https://github.com/DylaneTrader/brvm-py/actions/workflows/tests.yml/badge.svg)](https://github.com/DylaneTrader/brvm-py/actions/workflows/tests.yml)
 [![API statique](https://github.com/DylaneTrader/brvm-py/actions/workflows/api.yml/badge.svg)](https://dylanetrader.github.io/brvm-py/)

@@ -148,7 +148,7 @@ def _page(points: dict, tickers: list, codes_indices: list, derniere_seance: str
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API BRVM</title>
-<link rel="icon" type="image/png" href="{EMBLEME}">
+<link rel="icon" type="image/svg+xml" href="{EMBLEME}">
 <style>{CSS}</style>
 </head>
 <body>
@@ -183,6 +183,7 @@ Accès libre, sans clé, requêtes GET uniquement.</p>
 </div>
 </div></main>
 <footer class="pied"><div class="conteneur">
+<p><b>API BRVM</b> · par Dylane Ndoudy, analyste quantitatif · <a href="https://github.com/DylaneTrader">GitHub</a></p>
 <p>Données fournies sans garantie, ne constituant pas un conseil en investissement.</p>
 </div></footer>
 </body>
