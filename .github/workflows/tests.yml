@@ -18,8 +18,8 @@ jobs:
       matrix:
         python-version: ["3.9", "3.11", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install ".[test]"
@@ -30,8 +30,8 @@ jobs:
     # PyPI compris) puis l'installe dans un environnement vide.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install build twine
@@ -43,7 +43,7 @@ jobs:
           /tmp/essai/bin/pip install dist/*.whl
           cd /tmp
           /tmp/essai/bin/python -c "import brvm, importlib.metadata as m; assert m.version('brvm') == brvm.__version__; print('brvm', brvm.__version__, 'installé')"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
