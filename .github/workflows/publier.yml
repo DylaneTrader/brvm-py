@@ -1,12 +1,16 @@
 name: Publication PyPI
 
-# Publie le paquet sur PyPI à chaque release GitHub (tag vX.Y.Z), par « trusted publishing » :
-# aucun jeton à stocker. Réglage unique sur pypi.org : Your projects > Publishing >
-# Add a new pending publisher (dépôt DylaneTrader/brvm-py, workflow publier.yml, environnement pypi).
+# Publie le paquet « brvm » par « trusted publishing » : aucun jeton à stocker.
+#   - release GitHub publiée (tag vX.Y.Z, égal à __version__)  ->  PyPI (environnement pypi)
+#   - lancement manuel (Actions > Publication PyPI > Run workflow)  ->  TestPyPI (environnement testpypi)
+# Réglage unique, une fois par site : Your projects > Publishing > Add a new pending publisher
+# (projet brvm, propriétaire DylaneTrader, dépôt brvm-py, workflow publier.yml, environnement pypi
+# sur pypi.org, testpypi sur test.pypi.org). Marche à suivre complète : CONTRIBUER.md.
 
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,7 +23,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install build && python -m build
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check --strict dist/*
+      - name: Le tag de la release correspond à la version du paquet
+        if: github.event_name == 'release'
+        run: |
+          VERSION=$(python -c "import re, pathlib; print(re.search(r'__version__ = \"(.+?)\"', pathlib.Path('src/brvm/__init__.py').read_text()).group(1))")
+          test "${GITHUB_REF_NAME#v}" = "$VERSION" || { echo "Tag $GITHUB_REF_NAME différent de la version $VERSION"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: dist
@@ -28,7 +39,7 @@ jobs:
   publier:
     needs: construire
     runs-on: ubuntu-latest
-    environment: pypi
+    environment: ${{ github.event_name == 'release' && 'pypi' || 'testpypi' }}
     permissions:
       id-token: write
     steps:
@@ -37,3 +48,5 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: ${{ github.event_name == 'release' && 'https://upload.pypi.org/legacy/' || 'https://test.pypi.org/legacy/' }}

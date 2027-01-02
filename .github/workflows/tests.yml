@@ -24,3 +24,26 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install ".[test]"
       - run: pytest -q
+
+  paquet:
+    # Construit le paquet comme le fera la publication, vérifie ses métadonnées (rendu du README sur
+    # PyPI compris) puis l'installe dans un environnement vide.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check --strict dist/*
+      - name: Installer la roue dans un environnement vide
+        run: |
+          python -m venv /tmp/essai
+          /tmp/essai/bin/pip install dist/*.whl
+          cd /tmp
+          /tmp/essai/bin/python -c "import brvm, importlib.metadata as m; assert m.version('brvm') == brvm.__version__; print('brvm', brvm.__version__, 'installé')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
